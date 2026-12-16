@@ -19,12 +19,14 @@ from googleapiclient.errors import HttpError
 import edge_tts
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-NOW_IST = datetime.datetime.now(IST)
-TODAY_STR = NOW_IST.strftime("%d %B %Y")
+
+
+def get_now_ist() -> datetime.datetime:
+    return datetime.datetime.now(IST)
 
 
 def log(msg: str):
-    ts = datetime.datetime.now(IST).strftime("%H:%M:%S IST")
+    ts = get_now_ist().strftime("%H:%M:%S IST")
     print(f"[{ts}] {msg}", flush=True)
 
 
@@ -68,18 +70,18 @@ def fetch_top_news() -> str:
     return "\n".join(f"- {h}" for h in headlines[:12])
 
 
-def get_fallback_content(mode: str) -> dict:
+def get_fallback_content(mode: str, today_str: str) -> dict:
     if mode == "news":
         return {
-            "yt_title": f"Breaking Hindi News Live | {TODAY_STR} Ki Badi Khabrein #Shorts",
-            "yt_description": f"Aaj {TODAY_STR} ki desh aur duniya ki sabse badi khabrein aur mukhya samachar live dekhein.",
-            "thumb_headline": f"Aaj {TODAY_STR} Ki Sabse Badi Khabrein",
+            "yt_title": f"Breaking Hindi News Live | {today_str} Ki Badi Khabrein #Shorts",
+            "yt_description": f"Aaj {today_str} ki desh aur duniya ki sabse badi khabrein aur mukhya samachar live dekhein.",
+            "thumb_headline": f"Aaj {today_str} Ki Sabse Badi Khabrein",
             "tags": ["Hindi News Live", "Breaking News", "Aaj Ki Taaza Khabar", "Shorts Live", "India News"],
             "segments": [
                 {
-                    "headline": f"Aaj {TODAY_STR} Ki Sabse Badi Khabrein Live",
+                    "headline": f"Aaj {today_str} Ki Sabse Badi Khabrein Live",
                     "visual_prompt": "Modern Indian television news studio broadcast background, glowing globe, blue and red lighting, vertical composition, no text",
-                    "narration": f"Namaskar, swagat hai aapka aaj {TODAY_STR} ke vishesh Hindi news bulletin mein. Aaiye nazar dalte hain desh aur duniya ki sabse badi khabron par."
+                    "narration": f"Namaskar, swagat hai aapka aaj {today_str} ke vishesh Hindi news bulletin mein. Aaiye nazar dalte hain desh aur duniya ki sabse badi khabron par."
                 },
                 {
                     "headline": "Bharat Mein Digital Aur AI Kranti Ka Naya Daur",
@@ -99,7 +101,7 @@ def get_fallback_content(mode: str) -> dict:
             ],
         }
     return {
-        "yt_title": f"Kids Hindi Moral Stories Live | {TODAY_STR} | Panchatantra Kahaniyan #Shorts",
+        "yt_title": f"Kids Hindi Moral Stories Live | {today_str} | Panchatantra Kahaniyan #Shorts",
         "yt_description": f"Bachhon ke liye seekh bhari Hindi moral stories, Panchatantra kahaniyan aur mazedaar paheliyan live!",
         "thumb_headline": "3 Moral Stories + Fun GK Paheliyan",
         "tags": ["Hindi Moral Stories", "Kids Kahaniyan", "Panchatantra Stories", "Shorts Live", "Bachhon Ki Kahani"],
@@ -128,25 +130,25 @@ def get_fallback_content(mode: str) -> dict:
     }
 
 
-def generate_script(mode: str) -> dict:
+def generate_script(mode: str, today_str: str) -> dict:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         log("Warning: GEMINI_API_KEY missing, using fallback content.")
-        return get_fallback_content(mode)
+        return get_fallback_content(mode, today_str)
 
     client = genai.Client(api_key=api_key)
 
     if mode == "news":
         raw_news = fetch_top_news()
         prompt = f"""
-        Aaj ki tarikh {TODAY_STR} hai. Neeche di gayi taaza headlines ke aadhar par ek 8-10 minute ka crisp, engaging Hindi News Bulletin script likho (jo vertical Shorts live loop mein 30 min chalega).
+        Aaj ki tarikh {today_str} hai. Neeche di gayi taaza headlines ke aadhar par ek 8-10 minute ka crisp, engaging Hindi News Bulletin script likho (jo vertical Shorts live loop mein 30 min chalega).
         Headlines:
         {raw_news}
 
         Sirf valid JSON return karo is exact format mein:
         {{
-          "yt_title": "Breaking Hindi News Live | {TODAY_STR} Ki Badi Khabrein #Shorts",
-          "yt_description": "Aaj {TODAY_STR} ki desh aur duniya ki sabse badi khabrein live dekhein.",
+          "yt_title": "Breaking Hindi News Live | {today_str} Ki Badi Khabrein #Shorts",
+          "yt_description": "Aaj {today_str} ki desh aur duniya ki sabse badi khabrein live dekhein.",
           "thumb_headline": "Thumbnail ke liye 4-6 words ki catchy headline",
           "tags": ["Hindi News Live", "Breaking News", "Aaj Ki Taaza Khabar", "Shorts Live", "India News"],
           "segments": [
@@ -165,10 +167,10 @@ def generate_script(mode: str) -> dict:
         """
     else:
         prompt = f"""
-        Aaj {TODAY_STR} ke liye bachhon ke liye 3 mazedaar Hindi Moral Stories (Panchatantra/Akbar-Birbal style) aur 5 Fun GK Riddles likho (total ~12-15 min narration jo vertical Shorts live loop mein 80 min chalega).
+        Aaj {today_str} ke liye bachhon ke liye 3 mazedaar Hindi Moral Stories (Panchatantra/Akbar-Birbal style) aur 5 Fun GK Riddles likho (total ~12-15 min narration jo vertical Shorts live loop mein 80 min chalega).
         Sirf valid JSON return karo is exact format mein:
         {{
-          "yt_title": "Kids Hindi Moral Stories Live | {TODAY_STR} | Panchatantra Kahaniyan #Shorts",
+          "yt_title": "Kids Hindi Moral Stories Live | {today_str} | Panchatantra Kahaniyan #Shorts",
           "yt_description": "Bachhon ke liye seekh bhari Hindi kahaniyan aur mazedaar paheliyan live!",
           "thumb_headline": "3 Moral Stories + Fun GK Quiz",
           "tags": ["Hindi Moral Stories", "Kids Kahaniyan", "Panchatantra Stories", "Shorts Live", "Bachhon Ki Kahani"],
@@ -207,7 +209,7 @@ def generate_script(mode: str) -> dict:
             time.sleep(3 * attempt)
 
     log("All Gemini attempts failed. Switching to safe fallback content.")
-    return get_fallback_content(mode)
+    return get_fallback_content(mode, today_str)
 
 
 def generate_segment_art(client, visual_prompt: str, idx: int) -> Image.Image | None:
@@ -339,6 +341,7 @@ def make_gradient_bg(w: int, h: int, top_color: tuple, bottom_color: tuple) -> I
 def render_vertical_card(
     headline: str,
     badge: str,
+    today_str: str,
     bg_color: tuple,
     accent_color: tuple,
     out_path: str,
@@ -386,20 +389,21 @@ def render_vertical_card(
     # Footer bar
     footer_h = 88
     draw.rectangle([0, h - footer_h, w, h], fill=(10, 12, 20))
-    draw.text((34, h - footer_h + 26), f"{TODAY_STR}  |  Subscribe & Share", fill=(255, 220, 80), font=font_sm)
+    draw.text((34, h - footer_h + 26), f"{today_str}  |  Subscribe & Share", fill=(255, 220, 80), font=font_sm)
 
     img.save(out_path, format="PNG")
 
 
-def render_cover_thumbnail(
+def render_vertical_thumbnail(
     mode: str,
     thumb_headline: str,
+    today_str: str,
     bg_color: tuple,
     accent_color: tuple,
     out_path: str,
     art_img: Image.Image | None = None,
 ):
-    w, h = 1280, 720
+    w, h = 720, 1280
     if art_img is not None:
         bg = art_img.resize((w, h), Image.Resampling.LANCZOS)
         tint = Image.new("RGBA", (w, h), (10, 15, 30, 145))
@@ -408,22 +412,22 @@ def render_cover_thumbnail(
         img = make_gradient_bg(w, h, bg_color, (8, 12, 24))
 
     draw = ImageDraw.Draw(img)
-    font_xl, font_sm = load_fonts(scale=1.35)
+    font_xl, font_sm = load_fonts(scale=1.25)
 
     draw.rectangle([14, 14, w - 14, h - 14], outline=(255, 210, 40), width=8)
 
-    slot_label = "LIVE AT 8:00 PM | BREAKING HINDI NEWS" if mode == "news" else "LIVE AT 8:35 PM | KIDS MORAL STORIES"
-    draw.rounded_rectangle([48, 44, w - 48, 134], radius=18, fill=accent_color)
-    draw.text((76, 68), slot_label, fill=(255, 255, 255), font=font_sm)
+    slot_label = "8:00 PM | BREAKING NEWS LIVE" if mode == "news" else "8:35 PM | KIDS MORAL STORIES"
+    draw.rounded_rectangle([38, 60, w - 38, 150], radius=18, fill=accent_color)
+    draw.text((64, 90), slot_label, fill=(255, 255, 255), font=font_sm)
 
-    lines = wrap_lines(thumb_headline, 26)
-    y_text = 195
-    for line in lines[:3]:
-        draw.text((64, y_text), line, fill=(255, 255, 255), font=font_xl)
-        y_text += 95
+    lines = wrap_lines(thumb_headline, 18)
+    y_text = 320
+    for line in lines[:5]:
+        draw.text((54, y_text), line, fill=(255, 255, 255), font=font_xl)
+        y_text += 82
 
-    draw.rounded_rectangle([48, h - 135, w - 48, h - 45], radius=16, fill=(255, 210, 40))
-    draw.text((76, h - 112), f"{TODAY_STR}  |  WATCH LIVE NOW", fill=(15, 20, 35), font=font_sm)
+    draw.rounded_rectangle([38, h - 160, w - 38, h - 65], radius=16, fill=(255, 210, 40))
+    draw.text((64, h - 128), f"{today_str} | LIVE SHORTS", fill=(15, 20, 35), font=font_sm)
 
     img.save(out_path, format="PNG")
 
@@ -432,6 +436,7 @@ def build_vertical_video(
     segments: list,
     audio_files: list,
     badge: str,
+    today_str: str,
     bg_color: tuple,
     accent_color: tuple,
     art_images: list,
@@ -447,7 +452,7 @@ def build_vertical_video(
         headline = seg.get("headline", badge)
         art = art_images[idx] if idx < len(art_images) else None
 
-        render_vertical_card(headline, badge, bg_color, accent_color, img_9, art, idx, total)
+        render_vertical_card(headline, badge, today_str, bg_color, accent_color, img_9, art, idx, total)
         dur = get_audio_duration(mp3)
 
         vf_progress = f"drawbox=x=0:y=1182:w='iw*min(1,t/{dur:.2f})':h=10:color=0xFFD228:t=fill"
@@ -496,7 +501,7 @@ def build_rich_description(mode: str, data: dict) -> str:
 def schedule_or_update_broadcast(mode: str, existing_broadcast_id: str, stream_key: str, data: dict, thumb_path: str):
     try:
         yt = get_youtube_service()
-        now_ist = datetime.datetime.now(IST)
+        now_ist = get_now_ist()
         target_id = None
         rich_desc = build_rich_description(mode, data)
 
@@ -534,7 +539,7 @@ def schedule_or_update_broadcast(mode: str, existing_broadcast_id: str, stream_k
                 },
             ).execute()
             target_id = new_bc["id"]
-            log(f"Created new broadcast ID: {target_id}")
+            log(f"Created new 9:16 broadcast ID: {target_id}")
 
             if stream_key:
                 streams = yt.liveStreams().list(part="id,cdn", mine=True).execute()
@@ -545,7 +550,7 @@ def schedule_or_update_broadcast(mode: str, existing_broadcast_id: str, stream_k
                             id=target_id,
                             streamId=s["id"],
                         ).execute()
-                        log(f"Bound broadcast {target_id} to stream {s['id']}")
+                        log(f"Bound broadcast {target_id} to 9:16 stream {s['id']}")
                         break
 
         vid_list = yt.videos().list(part="snippet", id=target_id).execute()
@@ -563,7 +568,7 @@ def schedule_or_update_broadcast(mode: str, existing_broadcast_id: str, stream_k
                     videoId=target_id,
                     media_body=MediaFileUpload(thumb_path, mimetype="image/png"),
                 ).execute()
-                log(f"Uploaded custom HD thumbnail for {target_id}")
+                log(f"Uploaded custom vertical thumbnail for {target_id}")
             except HttpError as te:
                 log(f"Warning: Thumbnail upload skipped: {te}")
 
@@ -577,9 +582,10 @@ def main():
         raise SystemExit("Usage: python prepare_show.py [news|kids]")
 
     mode = sys.argv[1]
-    log(f"=== Starting 9:16 vertical prepare_show.py in '{mode}' mode ===")
+    today_str = get_now_ist().strftime("%d %B %Y")
+    log(f"=== Starting 9:16-only prepare_show.py in '{mode}' mode ===")
 
-    data = generate_script(mode)
+    data = generate_script(mode, today_str)
 
     if mode == "news":
         voice = "hi-IN-MadhurNeural"
@@ -587,14 +593,17 @@ def main():
         bg_color = (14, 28, 58)
         accent_color = (195, 22, 34)
         broadcast_id = os.environ.get("NEWS_BROADCAST_ID", "").strip()
-        stream_key = (os.environ.get("NEWS_KEY_9_16") or os.environ.get("NEWS_KEY_16_9") or "").strip()
+        stream_key = os.environ.get("NEWS_KEY_9_16", "").strip()
     else:
         voice = "hi-IN-SwaraNeural"
         badge = "KIDS MORAL STORIES"
         bg_color = (38, 18, 74)
         accent_color = (225, 110, 20)
         broadcast_id = os.environ.get("KIDS_BROADCAST_ID", "").strip()
-        stream_key = (os.environ.get("KIDS_KEY_9_16") or os.environ.get("KIDS_KEY_16_9") or "").strip()
+        stream_key = os.environ.get("KIDS_KEY_9_16", "").strip()
+
+    if not stream_key:
+        raise ValueError(f"Missing {'NEWS_KEY_9_16' if mode == 'news' else 'KIDS_KEY_9_16'} secret!")
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     img_client = genai.Client(api_key=api_key) if api_key else None
@@ -605,16 +614,16 @@ def main():
         art_images.append(art)
 
     audio_files = asyncio.run(synthesize_segments(data["segments"], voice, "build/audio"))
-    build_vertical_video(data["segments"], audio_files, badge, bg_color, accent_color, art_images)
+    build_vertical_video(data["segments"], audio_files, badge, today_str, bg_color, accent_color, art_images)
 
     thumb_path = "build/thumb_cover.png"
     thumb_headline = data.get("thumb_headline") or data["segments"][0].get("headline", badge)
     cover_art = art_images[0] if art_images else None
-    render_cover_thumbnail(mode, thumb_headline, bg_color, accent_color, thumb_path, cover_art)
+    render_vertical_thumbnail(mode, thumb_headline, today_str, bg_color, accent_color, thumb_path, cover_art)
 
     schedule_or_update_broadcast(mode, broadcast_id, stream_key, data, thumb_path)
 
-    log(f"=== Completed 9:16 vertical prepare_show.py for '{mode}' ===")
+    log(f"=== Completed 9:16-only prepare_show.py for '{mode}' ===")
 
 
 if __name__ == "__main__":
