@@ -71,57 +71,57 @@ def fetch_top_news() -> str:
 def get_fallback_content(mode: str) -> dict:
     if mode == "news":
         return {
-            "yt_title": f"Breaking Hindi News Live | {TODAY_STR} Ki Badi Khabrein | Top Headlines",
+            "yt_title": f"Breaking Hindi News Live | {TODAY_STR} Ki Badi Khabrein #Shorts",
             "yt_description": f"Aaj {TODAY_STR} ki desh aur duniya ki sabse badi khabrein aur mukhya samachar live dekhein.",
             "thumb_headline": f"Aaj {TODAY_STR} Ki Sabse Badi Khabrein",
-            "tags": ["Hindi News Live", "Breaking News", "Aaj Ki Taaza Khabar", "India News Live"],
+            "tags": ["Hindi News Live", "Breaking News", "Aaj Ki Taaza Khabar", "Shorts Live", "India News"],
             "segments": [
                 {
                     "headline": f"Aaj {TODAY_STR} Ki Sabse Badi Khabrein Live",
-                    "visual_prompt": "Modern Indian television news studio broadcast background, glowing globe, blue and red lighting, clean professional graphic, no text",
+                    "visual_prompt": "Modern Indian television news studio broadcast background, glowing globe, blue and red lighting, vertical composition, no text",
                     "narration": f"Namaskar, swagat hai aapka aaj {TODAY_STR} ke vishesh Hindi news bulletin mein. Aaiye nazar dalte hain desh aur duniya ki sabse badi khabron par."
                 },
                 {
                     "headline": "Bharat Mein Digital Aur AI Kranti Ka Naya Daur",
-                    "visual_prompt": "Futuristic digital India technology network, glowing circuit lines over map of India, dark blue sleek aesthetic, no text",
+                    "visual_prompt": "Futuristic digital India technology network, glowing circuit lines over map of India, dark blue sleek aesthetic, vertical composition, no text",
                     "narration": "Bharat mein technology aur artificial intelligence ke kshetra mein tezi se naye badlav ho rahe hain, jisse yuvaon aur startups ko naye avsar mil rahe hain."
                 },
                 {
                     "headline": "Desh Bhar Ke Mausam Aur Kisanon Ke Liye Zaroori Update",
-                    "visual_prompt": "Lush green Indian agricultural fields at sunrise with dramatic weather clouds and satellite radar waves, cinematic broadcast visual, no text",
+                    "visual_prompt": "Lush green Indian agricultural fields at sunrise with dramatic weather clouds and satellite radar waves, vertical broadcast visual, no text",
                     "narration": "Mausam vibhag ne uttar aur madhya Bharat ke kai rajyon mein badalte mausam ko lekar update jari kiya hai. Kisanon ko fasal suraksha ki salah di gayi hai."
                 },
                 {
                     "headline": "Khel Jagat Aur Vigyan Ke Pramukh Samachar",
-                    "visual_prompt": "Cricket stadium floodlights and space rocket launch split concept, vibrant dramatic lighting, broadcast graphic style, no text",
+                    "visual_prompt": "Cricket stadium floodlights and space rocket launch split concept, vibrant dramatic lighting, vertical graphic style, no text",
                     "narration": "Khel aur antariksh vigyan ke kshetra mein Bharat lagatar naye kirtiman sthapit kar raha hai. Hamare saath jude rehne ke liye channel ko subscribe zaroor karein."
                 },
             ],
         }
     return {
-        "yt_title": f"Kids Hindi Moral Stories Live | {TODAY_STR} | Panchatantra Kahaniyan & Fun GK",
+        "yt_title": f"Kids Hindi Moral Stories Live | {TODAY_STR} | Panchatantra Kahaniyan #Shorts",
         "yt_description": f"Bachhon ke liye seekh bhari Hindi moral stories, Panchatantra kahaniyan aur mazedaar paheliyan live!",
         "thumb_headline": "3 Moral Stories + Fun GK Paheliyan",
-        "tags": ["Hindi Moral Stories", "Kids Kahaniyan", "Panchatantra Stories", "Bachhon Ki Kahani"],
+        "tags": ["Hindi Moral Stories", "Kids Kahaniyan", "Panchatantra Stories", "Shorts Live", "Bachhon Ki Kahani"],
         "segments": [
             {
                 "headline": "Kahani 1: Chalak Khargosh Aur Sher",
-                "visual_prompt": "Cute 3D Pixar style illustration of a clever little white rabbit talking bravely to a big lion in a colorful sunlit Indian jungle, no text",
+                "visual_prompt": "Cute 3D Pixar style vertical illustration of a clever little white rabbit talking bravely to a big lion in a colorful sunlit Indian jungle, no text",
                 "narration": "Ek ghane jungle mein ek ghamandi sher rehta tha. Ek din ek chhote se chalak khargosh ne apni buddhimatta se poore jungle ke jaanwaron ki jaan bacha li. Seekh: Buddhimatta taqat se badi hoti hai."
             },
             {
                 "headline": "Kahani 2: Imandar Lakadhara",
-                "visual_prompt": "Colorful 3D storybook illustration of a humble Indian woodcutter near a sparkling blue river with a glowing golden axe, magical forest background, no text",
+                "visual_prompt": "Colorful 3D vertical storybook illustration of a humble Indian woodcutter near a sparkling blue river with a glowing golden axe, magical forest, no text",
                 "narration": "Ek gareeb lakadhare ki kulhadi nadi mein gir gayi. Jal devta ne uski imandari se khush hokar use sone, chandi aur lohe teeno kulhadiyan de di. Seekh: Imandari ka fal hamesha meetha hota hai."
             },
             {
                 "headline": "Kahani 3: Ekta Mein Bal Hai",
-                "visual_prompt": "Warm colorful 3D storybook illustration of an elderly Indian farmer teaching his four sons with a bundle of wooden sticks in a village courtyard, no text",
+                "visual_prompt": "Warm colorful 3D vertical storybook illustration of an elderly Indian farmer teaching his four sons with a bundle of wooden sticks in a village courtyard, no text",
                 "narration": "Ek kisan ne apne charon beton ko lakdiyon ka gathhar todne ko diya. Akeli lakdi aasani se toot gayi, par gathhar koi nahi tod paya. Seekh: Miljul kar rehne se har mushkil aasan ho jati hai."
             },
             {
                 "headline": "Fun GK Paheli: Batao Main Kaun Hoon?",
-                "visual_prompt": "Playful colorful 3D quiz background with glowing golden question marks, stars, and a cheerful cartoon owl professor, no text",
+                "visual_prompt": "Playful colorful 3D vertical quiz background with glowing golden question marks, stars, and a cheerful cartoon owl professor, no text",
                 "narration": "Paheli: Aisi kaun si cheez hai jo jitni zyada badhti hai, utni hi kam hoti jati hai? Sochiye... Sahi jawab hai: Hamari Umra! Video pasand aaye toh like aur subscribe zaroor karein."
             },
         ],
@@ -139,20 +139,20 @@ def generate_script(mode: str) -> dict:
     if mode == "news":
         raw_news = fetch_top_news()
         prompt = f"""
-        Aaj ki tarikh {TODAY_STR} hai. Neeche di gayi taaza headlines ke aadhar par ek 8-10 minute ka crisp, engaging Hindi News Bulletin script likho (jo loop mein 30 min chalega).
+        Aaj ki tarikh {TODAY_STR} hai. Neeche di gayi taaza headlines ke aadhar par ek 8-10 minute ka crisp, engaging Hindi News Bulletin script likho (jo vertical Shorts live loop mein 30 min chalega).
         Headlines:
         {raw_news}
 
         Sirf valid JSON return karo is exact format mein:
         {{
-          "yt_title": "Breaking Hindi News Live | {TODAY_STR} Ki Badi Khabrein | Top Headlines",
+          "yt_title": "Breaking Hindi News Live | {TODAY_STR} Ki Badi Khabrein #Shorts",
           "yt_description": "Aaj {TODAY_STR} ki desh aur duniya ki sabse badi khabrein live dekhein.",
           "thumb_headline": "Thumbnail ke liye 4-6 words ki catchy headline",
-          "tags": ["Hindi News Live", "Breaking News", "Aaj Ki Taaza Khabar", "India News"],
+          "tags": ["Hindi News Live", "Breaking News", "Aaj Ki Taaza Khabar", "Shorts Live", "India News"],
           "segments": [
             {{
-              "headline": "Chhoti Screen Headline 1 (max 55 chars)",
-              "visual_prompt": "English prompt describing a clean news broadcast illustration for this news (strictly no text inside image)",
+              "headline": "Chhoti Screen Headline 1 (max 50 chars)",
+              "visual_prompt": "English prompt describing a vertical news broadcast illustration for this news (strictly no text inside image)",
               "narration": "Anchor ki poori Hindi narration is khabar par..."
             }}
           ]
@@ -165,17 +165,17 @@ def generate_script(mode: str) -> dict:
         """
     else:
         prompt = f"""
-        Aaj {TODAY_STR} ke liye bachhon ke liye 3 mazedaar Hindi Moral Stories (Panchatantra/Akbar-Birbal style) aur 5 Fun GK Riddles likho (total ~12-15 min narration jo loop mein 80 min chalega).
+        Aaj {TODAY_STR} ke liye bachhon ke liye 3 mazedaar Hindi Moral Stories (Panchatantra/Akbar-Birbal style) aur 5 Fun GK Riddles likho (total ~12-15 min narration jo vertical Shorts live loop mein 80 min chalega).
         Sirf valid JSON return karo is exact format mein:
         {{
-          "yt_title": "Kids Hindi Moral Stories Live | {TODAY_STR} | Panchatantra Kahaniyan & Fun GK",
+          "yt_title": "Kids Hindi Moral Stories Live | {TODAY_STR} | Panchatantra Kahaniyan #Shorts",
           "yt_description": "Bachhon ke liye seekh bhari Hindi kahaniyan aur mazedaar paheliyan live!",
           "thumb_headline": "3 Moral Stories + Fun GK Quiz",
-          "tags": ["Hindi Moral Stories", "Kids Kahaniyan", "Panchatantra Stories", "Bachhon Ki Kahani"],
+          "tags": ["Hindi Moral Stories", "Kids Kahaniyan", "Panchatantra Stories", "Shorts Live", "Bachhon Ki Kahani"],
           "segments": [
             {{
               "headline": "Kahani 1: Sher Aur Chuha",
-              "visual_prompt": "Colorful 3D Pixar style storybook illustration of a lion and a cute little mouse in a sunny forest, no text",
+              "visual_prompt": "Colorful 3D Pixar style vertical storybook illustration of a lion and a cute little mouse in a sunny forest, no text",
               "narration": "Ek samay ki baat hai..."
             }}
           ]
@@ -216,7 +216,7 @@ def generate_segment_art(client, visual_prompt: str, idx: int) -> Image.Image | 
     try:
         res = client.models.generate_content(
             model="gemini-2.5-flash-image",
-            contents=f"{visual_prompt}, vibrant high contrast digital illustration, clean composition, no text, no watermark",
+            contents=f"{visual_prompt}, vibrant high contrast vertical 9:16 digital illustration, clean composition, no text, no watermark",
             config=types.GenerateContentConfig(
                 response_modalities=["IMAGE"],
             ),
@@ -279,7 +279,7 @@ def get_audio_duration(mp3_path: str) -> float:
         return 10.0
 
 
-def load_fonts(w: int, h: int, scale: float = 1.0):
+def load_fonts(scale: float = 1.0):
     font_candidates = [
         "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
         "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf",
@@ -292,8 +292,8 @@ def load_fonts(w: int, h: int, scale: float = 1.0):
         "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     ]
-    lg_size = int((46 if w > h else 40) * scale)
-    sm_size = int((28 if w > h else 24) * scale)
+    lg_size = int(42 * scale)
+    sm_size = int(24 * scale)
 
     font_lg = ImageFont.load_default()
     font_sm = ImageFont.load_default()
@@ -336,10 +336,9 @@ def make_gradient_bg(w: int, h: int, top_color: tuple, bottom_color: tuple) -> I
     return base
 
 
-def render_card(
+def render_vertical_card(
     headline: str,
     badge: str,
-    size: tuple,
     bg_color: tuple,
     accent_color: tuple,
     out_path: str,
@@ -347,11 +346,10 @@ def render_card(
     seg_idx: int = 0,
     total_segs: int = 1,
 ):
-    w, h = size
-    is_landscape = w > h
+    w, h = 720, 1280
 
     if art_img is not None:
-        bg = art_img.resize((w, h), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(14))
+        bg = art_img.resize((w, h), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(16))
         dark_overlay = Image.new("RGBA", (w, h), (10, 14, 24, 155))
         img = Image.alpha_composite(bg.convert("RGBA"), dark_overlay).convert("RGB")
     else:
@@ -359,54 +357,36 @@ def render_card(
         img = make_gradient_bg(w, h, bg_color, darker)
 
     draw = ImageDraw.Draw(img)
-    font_lg, font_sm = load_fonts(w, h)
+    font_lg, font_sm = load_fonts()
 
-    header_h = 88 if is_landscape else 110
+    # Top live banner
+    header_h = 108
     draw.rectangle([0, 0, w, header_h], fill=accent_color)
-    draw.text((36, 26 if is_landscape else 38), f"LIVE  |  {badge}  |  {TODAY_STR}", fill=(255, 255, 255), font=font_sm)
+    draw.text((34, 38), f"LIVE  |  {badge}", fill=(255, 255, 255), font=font_sm)
     counter_txt = f"{seg_idx + 1}/{total_segs}"
-    draw.text((w - 130, 26 if is_landscape else 38), counter_txt, fill=(255, 235, 130), font=font_sm)
+    draw.text((w - 115, 38), counter_txt, fill=(255, 235, 130), font=font_sm)
 
-    if is_landscape:
-        if art_img is not None:
-            art_box = (44, 125, 570, 595)
-            art_resized = art_img.resize((art_box[2] - art_box[0], art_box[3] - art_box[1]), Image.Resampling.LANCZOS)
-            img.paste(art_resized, (art_box[0], art_box[1]))
-            draw.rounded_rectangle(art_box, radius=20, outline=(255, 210, 55), width=4)
-
-            card_box = (600, 125, w - 44, 595)
-            max_chars = 24
-        else:
-            card_box = (60, 145, w - 60, 575)
-            max_chars = 36
-
-        draw.rounded_rectangle(card_box, radius=24, fill=(18, 24, 40), outline=(255, 210, 55), width=4)
-        lines = wrap_lines(headline or badge, max_chars)
-        y_text = card_box[1] + 55
-        for line in lines[:5]:
-            draw.text((card_box[0] + 34, y_text), line, fill=(255, 255, 255), font=font_lg)
-            y_text += 66
+    # Art frame + Headline card
+    if art_img is not None:
+        art_box = (40, 140, w - 40, 560)
+        art_resized = art_img.resize((art_box[2] - art_box[0], art_box[3] - art_box[1]), Image.Resampling.LANCZOS)
+        img.paste(art_resized, (art_box[0], art_box[1]))
+        draw.rounded_rectangle(art_box, radius=22, outline=(255, 210, 55), width=4)
+        card_box = (40, 595, w - 40, h - 135)
     else:
-        if art_img is not None:
-            art_box = (44, 145, w - 44, 540)
-            art_resized = art_img.resize((art_box[2] - art_box[0], art_box[3] - art_box[1]), Image.Resampling.LANCZOS)
-            img.paste(art_resized, (art_box[0], art_box[1]))
-            draw.rounded_rectangle(art_box, radius=22, outline=(255, 210, 55), width=4)
-            card_box = (44, 575, w - 44, h - 135)
-        else:
-            card_box = (44, 280, w - 44, h - 220)
+        card_box = (40, 260, w - 40, h - 220)
 
-        draw.rounded_rectangle(card_box, radius=24, fill=(18, 24, 40), outline=(255, 210, 55), width=4)
-        lines = wrap_lines(headline or badge, 21)
-        y_text = card_box[1] + 55
-        for line in lines[:5]:
-            draw.text((card_box[0] + 32, y_text), line, fill=(255, 255, 255), font=font_lg)
-            y_text += 60
+    draw.rounded_rectangle(card_box, radius=24, fill=(18, 24, 40), outline=(255, 210, 55), width=4)
+    lines = wrap_lines(headline or badge, 21)
+    y_text = card_box[1] + 55
+    for line in lines[:5]:
+        draw.text((card_box[0] + 32, y_text), line, fill=(255, 255, 255), font=font_lg)
+        y_text += 62
 
-    footer_h = 74 if is_landscape else 90
+    # Footer bar
+    footer_h = 88
     draw.rectangle([0, h - footer_h, w, h], fill=(10, 12, 20))
-    footer_txt = "Subscribe for Daily Live Updates | Like & Share" if is_landscape else "Subscribe | Like & Share Live"
-    draw.text((36, h - footer_h + 20), footer_txt, fill=(255, 220, 80), font=font_sm)
+    draw.text((34, h - footer_h + 26), f"{TODAY_STR}  |  Subscribe & Share", fill=(255, 220, 80), font=font_sm)
 
     img.save(out_path, format="PNG")
 
@@ -428,7 +408,7 @@ def render_cover_thumbnail(
         img = make_gradient_bg(w, h, bg_color, (8, 12, 24))
 
     draw = ImageDraw.Draw(img)
-    font_xl, font_sm = load_fonts(w, h, scale=1.35)
+    font_xl, font_sm = load_fonts(scale=1.35)
 
     draw.rectangle([14, 14, w - 14, h - 14], outline=(255, 210, 40), width=8)
 
@@ -448,7 +428,7 @@ def render_cover_thumbnail(
     img.save(out_path, format="PNG")
 
 
-def build_videos(
+def build_vertical_video(
     segments: list,
     audio_files: list,
     badge: str,
@@ -457,64 +437,46 @@ def build_videos(
     art_images: list,
 ):
     os.makedirs("build", exist_ok=True)
-    concat_16_9 = []
-    concat_9_16 = []
+    concat_list = []
     total = len(segments)
 
     for idx, (seg, mp3) in enumerate(zip(segments, audio_files)):
-        img_16 = f"build/card16_{idx:02d}.png"
         img_9 = f"build/card9_{idx:02d}.png"
-        vid_16 = f"build/part16_{idx:02d}.mp4"
         vid_9 = f"build/part9_{idx:02d}.mp4"
 
         headline = seg.get("headline", badge)
         art = art_images[idx] if idx < len(art_images) else None
 
-        render_card(headline, badge, (1280, 720), bg_color, accent_color, img_16, art, idx, total)
-        render_card(headline, badge, (720, 1280), bg_color, accent_color, img_9, art, idx, total)
-
+        render_vertical_card(headline, badge, bg_color, accent_color, img_9, art, idx, total)
         dur = get_audio_duration(mp3)
 
-        for img, vid, w, bar_y in [(img_16, vid_16, 1280, 636), (img_9, vid_9, 720, 1180)]:
-            vf_progress = (
-                f"drawbox=x=0:y={bar_y}:w='iw*min(1,t/{dur:.2f})':h=10:color=0xFFD228:t=fill"
-            )
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-loop", "1", "-framerate", "15", "-i", img, "-i", mp3,
-                    "-vf", vf_progress,
-                    "-c:v", "libx264", "-preset", "ultrafast",
-                    "-r", "30", "-g", "60",
-                    "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
-                    "-pix_fmt", "yuv420p", "-shortest", vid
-                ],
-                check=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
+        vf_progress = f"drawbox=x=0:y=1182:w='iw*min(1,t/{dur:.2f})':h=10:color=0xFFD228:t=fill"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loop", "1", "-framerate", "15", "-i", img_9, "-i", mp3,
+                "-vf", vf_progress,
+                "-c:v", "libx264", "-preset", "ultrafast",
+                "-r", "30", "-g", "60",
+                "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+                "-pix_fmt", "yuv420p", "-shortest", vid_9
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        concat_list.append(f"file '{os.path.abspath(vid_9)}'")
 
-        concat_16_9.append(f"file '{os.path.abspath(vid_16)}'")
-        concat_9_16.append(f"file '{os.path.abspath(vid_9)}'")
-
-    with open("build/list16.txt", "w", encoding="utf-8") as f:
-        f.write("\n".join(concat_16_9))
     with open("build/list9.txt", "w", encoding="utf-8") as f:
-        f.write("\n".join(concat_9_16))
+        f.write("\n".join(concat_list))
 
-    log("Concatenating 16:9 and 9:16 master videos...")
-    subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "build/list16.txt", "-c", "copy", "show_16_9.mp4"],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+    log("Concatenating 9:16 vertical master video...")
     subprocess.run(
         ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "build/list9.txt", "-c", "copy", "show_9_16.mp4"],
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
-    log("Master videos ready: show_16_9.mp4 & show_9_16.mp4")
+    log("Master vertical video ready: show_9_16.mp4")
 
 
 def build_rich_description(mode: str, data: dict) -> str:
@@ -524,9 +486,9 @@ def build_rich_description(mode: str, data: dict) -> str:
         if s.get("headline")
     )
     hashtags = (
-        "#HindiNews #LiveNews #BreakingNews #AajKiTaazaKhabar #IndiaNews"
+        "#HindiNews #LiveNews #BreakingNews #ShortsLive #AajKiTaazaKhabar"
         if mode == "news"
-        else "#HindiStories #MoralStories #KidsKahaniyan #Panchatantra #KidsLearning"
+        else "#HindiStories #MoralStories #KidsKahaniyan #ShortsLive #Panchatantra"
     )
     return f"{data['yt_description']}\n\nAaj Ke Mukhya Highlights:\n{highlights}\n\n{hashtags}"[:4900]
 
@@ -551,7 +513,7 @@ def schedule_or_update_broadcast(mode: str, existing_broadcast_id: str, stream_k
             if start_time <= now_ist:
                 start_time = now_ist + datetime.timedelta(minutes=3)
 
-            log(f"Creating new daily broadcast scheduled for {start_time.isoformat()}...")
+            log(f"Creating new daily 9:16 broadcast scheduled for {start_time.isoformat()}...")
             new_bc = yt.liveBroadcasts().insert(
                 part="snippet,status,contentDetails",
                 body={
@@ -615,7 +577,7 @@ def main():
         raise SystemExit("Usage: python prepare_show.py [news|kids]")
 
     mode = sys.argv[1]
-    log(f"=== Starting upgraded prepare_show.py in '{mode}' mode ===")
+    log(f"=== Starting 9:16 vertical prepare_show.py in '{mode}' mode ===")
 
     data = generate_script(mode)
 
@@ -625,14 +587,14 @@ def main():
         bg_color = (14, 28, 58)
         accent_color = (195, 22, 34)
         broadcast_id = os.environ.get("NEWS_BROADCAST_ID", "").strip()
-        stream_key = os.environ.get("NEWS_KEY_16_9", "").strip()
+        stream_key = (os.environ.get("NEWS_KEY_9_16") or os.environ.get("NEWS_KEY_16_9") or "").strip()
     else:
         voice = "hi-IN-SwaraNeural"
         badge = "KIDS MORAL STORIES"
         bg_color = (38, 18, 74)
         accent_color = (225, 110, 20)
         broadcast_id = os.environ.get("KIDS_BROADCAST_ID", "").strip()
-        stream_key = os.environ.get("KIDS_KEY_16_9", "").strip()
+        stream_key = (os.environ.get("KIDS_KEY_9_16") or os.environ.get("KIDS_KEY_16_9") or "").strip()
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     img_client = genai.Client(api_key=api_key) if api_key else None
@@ -643,7 +605,7 @@ def main():
         art_images.append(art)
 
     audio_files = asyncio.run(synthesize_segments(data["segments"], voice, "build/audio"))
-    build_videos(data["segments"], audio_files, badge, bg_color, accent_color, art_images)
+    build_vertical_video(data["segments"], audio_files, badge, bg_color, accent_color, art_images)
 
     thumb_path = "build/thumb_cover.png"
     thumb_headline = data.get("thumb_headline") or data["segments"][0].get("headline", badge)
@@ -652,7 +614,7 @@ def main():
 
     schedule_or_update_broadcast(mode, broadcast_id, stream_key, data, thumb_path)
 
-    log(f"=== Completed upgraded prepare_show.py for '{mode}' ===")
+    log(f"=== Completed 9:16 vertical prepare_show.py for '{mode}' ===")
 
 
 if __name__ == "__main__":
