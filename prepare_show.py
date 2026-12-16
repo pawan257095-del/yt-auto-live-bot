@@ -280,13 +280,16 @@ def get_audio_duration(mp3_path: str) -> float:
 
 
 def load_fonts(w: int, h: int, scale: float = 1.0):
+    # Fonts supporting BOTH English (A-Z) AND Hindi Devanagari glyphs
     font_candidates = [
-        "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",
+        "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+        "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf",
         "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     ]
     reg_candidates = [
-        "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
+        "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+        "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf",
         "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     ]
@@ -348,7 +351,6 @@ def render_card(
     w, h = size
     is_landscape = w > h
 
-    # 1. Rich background (AI art blurred backdrop or smooth gradient)
     if art_img is not None:
         bg = art_img.resize((w, h), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(14))
         dark_overlay = Image.new("RGBA", (w, h), (10, 14, 24, 155))
@@ -360,17 +362,14 @@ def render_card(
     draw = ImageDraw.Draw(img)
     font_lg, font_sm = load_fonts(w, h)
 
-    # 2. Top LIVE header bar
     header_h = 88 if is_landscape else 110
     draw.rectangle([0, 0, w, header_h], fill=accent_color)
-    draw.text((36, 26 if is_landscape else 38), f"● LIVE  |  {badge}  |  {TODAY_STR}", fill=(255, 255, 255), font=font_sm)
+    draw.text((36, 26 if is_landscape else 38), f"LIVE  |  {badge}  |  {TODAY_STR}", fill=(255, 255, 255), font=font_sm)
     counter_txt = f"{seg_idx + 1}/{total_segs}"
     draw.text((w - 130, 26 if is_landscape else 38), counter_txt, fill=(255, 235, 130), font=font_sm)
 
-    # 3. Layout: Split panel with AI illustration + Glass headline card
     if is_landscape:
         if art_img is not None:
-            # Left AI illustration frame + Right headline panel
             art_box = (44, 125, 570, 595)
             art_resized = art_img.resize((art_box[2] - art_box[0], art_box[3] - art_box[1]), Image.Resampling.LANCZOS)
             img.paste(art_resized, (art_box[0], art_box[1]))
@@ -389,7 +388,6 @@ def render_card(
             draw.text((card_box[0] + 34, y_text), line, fill=(255, 255, 255), font=font_lg)
             y_text += 66
     else:
-        # 9:16 Vertical Shorts Layout: Top illustration + Bottom headline card
         if art_img is not None:
             art_box = (44, 145, w - 44, 540)
             art_resized = art_img.resize((art_box[2] - art_box[0], art_box[3] - art_box[1]), Image.Resampling.LANCZOS)
@@ -406,10 +404,9 @@ def render_card(
             draw.text((card_box[0] + 32, y_text), line, fill=(255, 255, 255), font=font_lg)
             y_text += 60
 
-    # 4. Bottom ticker bar (animated progress bar draws right above this in FFmpeg)
     footer_h = 74 if is_landscape else 90
     draw.rectangle([0, h - footer_h, w, h], fill=(10, 12, 20))
-    footer_txt = "Subscribe for Daily Live Updates • Like & Share" if is_landscape else "Subscribe • Like & Share Live"
+    footer_txt = "Subscribe for Daily Live Updates | Like & Share" if is_landscape else "Subscribe | Like & Share Live"
     draw.text((36, h - footer_h + 20), footer_txt, fill=(255, 220, 80), font=font_sm)
 
     img.save(out_path, format="PNG")
@@ -436,7 +433,7 @@ def render_cover_thumbnail(
 
     draw.rectangle([14, 14, w - 14, h - 14], outline=(255, 210, 40), width=8)
 
-    slot_label = "LIVE AT 8:00 PM • BREAKING HINDI NEWS" if mode == "news" else "LIVE AT 8:35 PM • KIDS MORAL STORIES"
+    slot_label = "LIVE AT 8:00 PM | BREAKING HINDI NEWS" if mode == "news" else "LIVE AT 8:35 PM | KIDS MORAL STORIES"
     draw.rounded_rectangle([48, 44, w - 48, 134], radius=18, fill=accent_color)
     draw.text((76, 68), slot_label, fill=(255, 255, 255), font=font_sm)
 
@@ -479,7 +476,6 @@ def build_videos(
 
         dur = get_audio_duration(mp3)
 
-        # Render with smooth animated progress bar at the bottom so video has live motion
         for img, vid, w, bar_y in [(img_16, vid_16, 1280, 636), (img_9, vid_9, 720, 1180)]:
             vf_progress = (
                 f"drawbox=x=0:y={bar_y}:w='iw*min(1,t/{dur:.2f})':h=10:color=0xFFD228:t=fill"
