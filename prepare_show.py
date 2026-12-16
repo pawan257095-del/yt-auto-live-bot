@@ -191,7 +191,7 @@ def generate_script(mode: str) -> dict:
         try:
             log(f"Calling Gemini API (attempt {attempt}/3) for mode={mode}...")
             resp = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-flash-lite",
                 contents=prompt,
                 config={"response_mime_type": "application/json"},
             )
@@ -214,18 +214,18 @@ def generate_segment_art(client, visual_prompt: str, idx: int) -> Image.Image | 
     if not client or not visual_prompt:
         return None
     try:
-        res = client.models.generate_images(
-            model="imagen-3.0-generate-002",
-            prompt=f"{visual_prompt}, vibrant high contrast digital art, clean composition, no text, no watermark",
-            config=types.GenerateImagesConfig(
-                number_of_images=1,
-                aspect_ratio="16:9",
+        res = client.models.generate_content(
+            model="gemini-2.5-flash-image",
+            contents=f"{visual_prompt}, vibrant high contrast digital illustration, clean composition, no text, no watermark",
+            config=types.GenerateContentConfig(
+                response_modalities=["IMAGE"],
             ),
         )
-        if res.generated_images:
-            img_bytes = res.generated_images[0].image.image_bytes
-            log(f"Generated custom AI illustration for segment {idx:02d}")
-            return Image.open(io.BytesIO(img_bytes)).convert("RGB")
+        if res.candidates and res.candidates[0].content.parts:
+            for part in res.candidates[0].content.parts:
+                if part.inline_data and part.inline_data.data:
+                    log(f"Generated custom AI illustration for segment {idx:02d}")
+                    return Image.open(io.BytesIO(part.inline_data.data)).convert("RGB")
     except Exception as e:
         log(f"Note: Skipping AI art for segment {idx:02d} (using gradient card): {e}")
     return None
