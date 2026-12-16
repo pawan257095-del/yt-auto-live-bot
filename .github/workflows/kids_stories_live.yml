@@ -36,14 +36,15 @@ jobs:
           KEY_16_9: ${{ secrets.KIDS_KEY_16_9 }}
           KEY_9_16: ${{ secrets.KIDS_KEY_9_16 }}
         run: |
+          HOST="a.rtmp.youtube.com"
           if [ -n "$KEY_9_16" ]; then
             timeout 4800s ffmpeg -re -stream_loop -1 -i show_9_16.mp4 \
               -c:v libx264 -preset veryfast -b:v 2000k -maxrate 2000k -bufsize 4000k -g 60 -pix_fmt yuv420p \
               -c:a aac -b:a 128k -ar 44100 \
-              -f flv "rtmp://[a.rtmp.youtube.com/live2/$KEY_9_16](https://a.rtmp.youtube.com/live2/$KEY_9_16)" || true &
+              -f flv "rtmp://${HOST}/live2/${KEY_9_16}" || true &
           fi
 
           timeout 4800s ffmpeg -re -stream_loop -1 -i show_16_9.mp4 \
             -c:v libx264 -preset veryfast -b:v 2500k -maxrate 2500k -bufsize 5000k -g 60 -pix_fmt yuv420p \
             -c:a aac -b:a 128k -ar 44100 \
-            -f flv "rtmp://[a.rtmp.youtube.com/live2/$KEY_16_9](https://a.rtmp.youtube.com/live2/$KEY_16_9)" || true
+            -f flv "rtmp://${HOST}/live2/${KEY_16_9}" || true
