@@ -280,7 +280,6 @@ def get_audio_duration(mp3_path: str) -> float:
 
 
 def load_fonts(w: int, h: int, scale: float = 1.0):
-    # Fonts supporting BOTH English (A-Z) AND Hindi Devanagari glyphs
     font_candidates = [
         "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
         "/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf",
